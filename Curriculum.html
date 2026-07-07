@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Curriculum | School Name</title>
+  <style>
+    /* Styling System Configuration */
+:root {
+  --red-primary: #dc2626;    /* Vibrant Crimson Red */
+  --red-dark: #991b1b;       /* Deep rich red for hover/headers */
+  --red-light: #fef2f2;      /* Ultra-light red tint for backgrounds */
+  --white: #ffffff;
+  --text-dark: #1f2937;      /* Clean slate dark grey for readability */
+  --text-muted: #4b5563;     /* Mid-grey for subtext */
+  --border-subtle: #e5e7eb;  /* Soft divider lines */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-dark);
+  background-color: #fafafa;
+  line-height: 1.6;
+}
+
+/* White Navbar with Logo and Home Link Only */
+.navbar {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+
+.school-logo {
+  max-height: 50px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  list-style: none;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+.nav-item:hover {
+  color: var(--red-primary);
+  background-color: var(--red-light);
+}
+
+/* Crimson Red Hero Banner */
+.curriculum-hero {
+  background-color: var(--red-dark);
+  background-image: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%);
+  color: var(--white);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.curriculum-hero h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.curriculum-hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Main Layout Framework */
+.curriculum-container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+
+.intro-block {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px auto;
+}
+
+.intro-block h2 {
+  color: var(--red-primary);
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.intro-block p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* 3-Column Programs Grid */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Dynamic Cards with Top Accent Border */
+.program-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.program-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--red-primary);
+}
+
+.program-card h3 {
+  font-size: 1.3rem;
+  color: var(--red-dark);
+  margin-bottom: 14px;
+}
+
+.program-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* Clean Checked Subject Lists */
+.subjects-list {
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+
+.subjects-list li {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+  color: var(--text-dark);
+}
+
+/* Custom Red Bullets */
+.subjects-list li::before {
+  content: "■";
+  position: absolute;
+  left: 0;
+  color: var(--red-primary);
+  font-size: 0.75rem;
+  top: -1px;
+}
+
+/* Base Footer Style */
+.curriculum-footer {
+  text-align: center;
+  padding: 40px 24px;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 80px;
+}
+
+/* Responsive Adaptive Sizing */
+@media (max-width: 968px) {
+  .programs-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .curriculum-hero h1 {
+    font-size: 2.2rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo-area">
+        <a href="#home">
+          <img src="Logo.png" alt="School Logo" class="school-logo">
+        </a>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="more of good.html" class="nav-item">Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="curriculum-hero">
+    <div class="hero-content">
+      <h1>Our Curriculum</h1>
+      <p>A rigorous, comprehensive, and student-centered academic framework designed to foster critical thinking, creativity, and global leadership.</p>
+    </div>
+  </section>
+
+  <main class="curriculum-container">
+    
+    <section class="intro-block">
+      <h2>Educational Pillars</h2>
+      <p>Our curriculum balances core foundational knowledge with experimental learning, ensuring every student is thoroughly prepared for higher education and future global challenges.</p>
+    </section>
+
+    <section class="programs-grid">
+      
+      <div class="program-card">
+        <div class="card-accent"></div>
+        <h3>Primary Education (Grades K-5)</h3>
+        <p>Focuses on core literacy, mathematical reasoning, and socialization through active, inquiry-based learning structures.</p>
+        <ul class="subjects-list">
+          <li>Language Arts & Reading</li>
+          <li>Foundational Mathematics</li>
+          <li>Introduction to Sciences</li>
+          <li>Creative Arts & Music</li>
+        </ul>
+      </div>
+
+      <div class="program-card">
+        <div class="card-accent"></div>
+        <h3>Middle Education (Grades 6-8)</h3>
+        <p>Bridges foundational knowledge with critical analytical skills, encouraging independent research and collaborative projects.</p>
+        <ul class="subjects-list">
+          <li>Pre-Algebra & Algebra I</li>
+          <li>Integrated Earth & Life Sciences</li>
+          <li>World History & Civics</li>
+          <li>Foreign Language Electives</li>
+        </ul>
+      </div>
+
+      <div class="program-card">
+        <div class="card-accent"></div>
+        <h3>Secondary Education (Grades 9-12)</h3>
+        <p>A comprehensive college-preparatory framework offering specialized academic paths and advanced placement programs.</p>
+        <ul class="subjects-list">
+          <li>Advanced Calculus & Statistics</li>
+          <li>Chemistry, Physics & Biology</li>
+          <li>Literature & Rhetorical Analysis</li>
+          <li>AP / Honors Elective Tracks</li>
+        </ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="curriculum-footer">
+    <p>&copy; 2026 Ammega Model School. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
