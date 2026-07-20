@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estylo Provision Store - Quality Groceries & Essentials</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #2ecc71; /* Fresh Grocery Green */
+            --secondary-color: #2c3e50; /* Deep Slate Blue */
+            --accent-color: #e67e22; /* Warm Orange for Deals */
+            --whatsapp-color: #25D366; /* Official WhatsApp Green */
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 60px; /* Accounts for fixed navbar */
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Call To Action Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-color);
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebd59;
+        }
+
+        /* Features/About Section */
+        .sections {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Products Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        #contact h2 {
+            color: var(--white);
+        }
+
+        .contact-box {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-box p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a252f;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">ESTYLO <span>PROVISION STORE</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Order Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Your One-Stop Grocery Shop</h1>
+            <p>Get fresh, high-quality provisions, beverages, toiletries, and daily essentials at the best prices delivered straight to your door.</p>
+            <a href="https://wa.me/2348064536814?text=Hello%20Estylo%20Provision%20Store,%20I%20want%20to%20make%20an%20enquiry." class="btn btn-whatsapp" target="_blank">
+                📱 Chat on WhatsApp to Order
+            </a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="sections">
+        <h2 class="section-title">What We Stock</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="icon">🥛</div>
+                <h3>Dairy & Beverages</h3>
+                <p>Milk, Milo, Coffee, Soft drinks, and breakfast cereals.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🍝</div>
+                <h3>Grains & Pasta</h3>
+                <p>Rice, Spaghetti, Noodles, and baking ingredients.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🧼</div>
+                <h3>Toiletries & Home</h3>
+                <p>Soaps, Detergents, Toothpaste, and surface cleaners.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🍿</div>
+                <h3>Snacks & Confectioneries</h3>
+                <p>Biscuits, Chocolates, Candies, and crisps.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="sections" style="background-color: #fff; padding: 4rem 2rem; border-radius: 8px;">
+        <h2 class="section-title">Why Shop With Us?</h2>
+        <div class="grid">
+            <div class="card" style="box-shadow: none;">
+                <h3>Affordable Prices</h3>
+                <p>We offer the best competitive market prices for all retail and wholesale goods.</p>
+            </div>
+            <div class="card" style="box-shadow: none;">
+                <h3>Always Fresh</h3>
+                <p>We source our inventory carefully to ensure long shelf-life and premium quality.</p>
+            </div>
+            <div class="card" style="box-shadow: none;">
+                <h3>Fast Delivery</h3>
+                <p>Send your list via WhatsApp and get your household essentials delivered swiftly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / WhatsApp Call to Action -->
+    <section id="contact">
+        <div class="contact-box">
+            <h2 class="section-title">Skip the Long Queues</h2>
+            <p>Simply click the button below to send us your shopping list on WhatsApp. We will calculate your total and prepare your order instantly!</p>
+            <a href="https://wa.me/2348064536814?text=Hello%20Estylo%20Provision%20Store,%20I%20want%20to%20place%20an%20order." class="btn btn-whatsapp" target="_blank">
+                🛒 Order via WhatsApp (08064536814)
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ESTYLO PROVISION STORE. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

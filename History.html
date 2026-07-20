@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our History | School Name</title>
+  <title>Our History | Ammega Model School</title>
   <style>
     /* Color Palette Variables */
 :root {
@@ -228,6 +228,90 @@ body {
     left: 10px;
   }
 }
+/* Base Footer Styles */
+.site-footer {
+    background-color:white;
+    color: #9ca3af; /* Light gray text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 60px 0 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+/* Typography & Headings */
+.footer-column h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+.footer-logo {
+  color: #431a1a;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.footer-logo span {
+  color: #3b82f6; /* Vibrant blue accent */
+}
+/* Links formatting */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+.footer-column a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-column a:hover {
+  color: #3b82f6;
+}
+/* Social Icons Placeholder */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #1f2937;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.social-icons a:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 60px auto 0 auto;
+  padding: 20px 20px 0 20px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  font-size: 13px;
+}
   </style>
 </head>
 <body>
@@ -241,7 +325,7 @@ body {
       </div>
       <nav>
         <ul class="nav-links">
-          <li><a href="more of good.html">Home</a></li>     
+          <li><a href="index.html">Home</a></li>     
         </ul>
       </nav>
     </div>
@@ -286,7 +370,7 @@ body {
           <div class="timeline-date">2008</div>
           <div class="timeline-content">
             <h3>Going Digital</h3>
-            <p>Embracing the new millennium, the institution integrated modern campus-wide technology networks, digital smartboards, and launched our first competitive robotics program.</p>
+            <p>Embracing the new millennium, the institution integrated modern campus-wide technology networks, digital smart boards, and launched our first competitive robotics program.</p>
           </div>
         </div>
 
@@ -302,9 +386,45 @@ body {
 
     </div>
   </main>
-
+  <footer class="site-footer">
+<div class="footer-container">
+  <div class="footer-column about">
+    <h3 class="footer-logo">Ammega<span>Model School</span></h3>
+    <p>Building modern digital experiences with a focus on clean design, elegant code, and exceptional user experience
+  </div>
+  <div class="footer-column links">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="About.html">About Us</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Cojgntact Us.html">Contact Us</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="curriculum.html">Curriculum</a></li>
+      <li><a href="tuition and fee.html">Tuition and fees</a></li>
+    </ul>
+  </div>
+  <div class="footer-column links">
+    <h4>Resources</h4>
+    <ul>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="#">How to apply</a></li>
+      <li><a href="#">Admissions</a></li>
+      <li><a href="e-learning.html">E-Learning</a></li>
+    </ul>
+  </div>
+  <div class="footer-column social">
+    <h4>Connect With Us</h4>
+    <p>Stay updated with our latest news and updates.</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Twitter">TW</a>
+      <a href="#" aria-label="LinkedIn">LN</a>
+      <a href="#" aria-label="www.+2348064536814.Whatsapp.com">WA</a>
+      <a href="www.Ammega-Model-School.Facebook.com" aria-label="Facebook">FB</a>
+    </div>
+  </div>
+</div>
   <footer class="history-footer">
-    <p>&copy; 2026 School Name. All Rights Reserved.</p>
+    <p>&copy; 2026 Ammega Model School. All Rights Reserved.</p>
   </footer>
 
 </body>

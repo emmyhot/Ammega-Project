@@ -461,6 +461,101 @@ body {
         display: none;
     }
 }
+/* Base Footer Styles */
+.site-footer {
+    background-color:white;
+    color: #9ca3af; /* Light gray text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 60px 0 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+/* Typography & Headings */
+.footer-column h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+.footer-logo {
+  color: #431a1a;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.footer-logo span {
+  color: #3b82f6; /* Vibrant blue accent */
+}
+/* Links formatting */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+.footer-column a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-column a:hover {
+  color: #3b82f6;
+}
+/* Social Icons Placeholder */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #1f2937;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.social-icons a:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 60px auto 0 auto;
+  padding: 20px 20px 0 20px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  font-size: 13px;
+}
+/* Footer Section */
+.history-footer {
+  background-color: var(--light-gray);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 60px;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
 </style>
 </head>
 <body>
@@ -469,17 +564,18 @@ body {
         
         <aside class="sidebar">
             <div class="sidebar-header">
-                <div class="school-logo">🎓</div>
+                <div class="school-logo">🎓
+                </div>
                 <h2>Ammega</h2>
             </div>
             <nav class="sidebar-menu">
-                <a href="#" class="menu-item">
-                    <span class="icon">📖</span> My Courses
+                <a href="index.html" class="menu-item">
+                    <span class="icon">🏡</span> Home
                 </a>
             </nav>
             <div class="sidebar-footer">
                 <div class="user-profile">
-                    <div class="avatar">User</div>
+                    <div class="avatar">👨🏽‍🎓</div>
                     <div class="user-info">
                         <span class="name">User</span>
                         <span class="role">Student</span>
@@ -504,9 +600,9 @@ body {
 
             <section class="welcome-banner">
                 <div class="banner-text">
-                    <h1>Welcome back, John!</h1>
-                    <p>You have 2 assignments due this week. Keep up the great momentum.</p>
-                    <a href="#" class="btn-primary">View Assignments</a>
+                    <h1>Welcome back, Student!</h1>
+                    <p>Education is the key to success. Keep up the great momentum.</p>
+                    <p>NOTE: From the beginning of the year 2029. The School will be fully for Sciences and not for Art. </p>
                 </div>
                 <div class="banner-illustration">📚</div>
             </section>
@@ -523,11 +619,10 @@ body {
                         <div class="course-card">
                             <h2>Senior Secondary
                             </h2>
-                            <div class="course-badge math">STEM</div>
-                            <h3>Advanced Calculus II</h3>
-                            <p class="instructor">Mr.Umamma</p>
+                            <div class="course-badge math">Secondary Class</div>
+                            <h3>Meet Our Senior Secondary Instructors</h3>
+                            <h4>The Senior Secondary Science Students are offering 11 subjects while the arts are offering 10 subjects.</h4>
                             <div class="progress-container">
-                            <a href="#" class="btn-course">Continue Lesson</a>
                         </div>
 
                         <div class="course-card">
@@ -551,9 +646,157 @@ body {
                             </div>
                             <a href="#" class="btn-course">Continue Lesson</a>
                         </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Economics</h3>
+                            <p class="instructor">Mr. John</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>English</h3>
+                            <p class="instructor">Mrs.Folashade</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Data Processing</h3>
+                            <p class="instructor">Mr.Big Man</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Geography</h3>
+                            <p class="instructor">Mr.Big Man</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science</div>
+                            <h3>Physics</h3>
+                            <p class="instructor">Mr. Umamma</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Biology</h3>
+                            <p class="instructor">Mr. Victor</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Christian Religious Knowledge </h3>
+                            <p class="instructor">Mr. Victor</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Agriculture</h3>
+                            <p class="instructor">Mrs. Anna</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Nationalism</h3>
+                            <p class="instructor">Mr. George</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge lit">Commercial</div>
+                            <h3>Commerce</h3>
+                            <p class="instructor">Mr. </p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
                     </div>
                 </section>
+                    <footer class="site-footer">
+                        <div class="footer-container">
+                            <div class="footer-column about">
+                                <h3 class="footer-logo">Ammega<span>Model School</span></h3>
+                                <p>Building modern digital experiences with a focus on clean design, elegant code, and exceptional user experience.</p>
+                            </div>
+                    <div class="footer-column links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="About.html">About Us</a></li>
+                            <li><a href="Cojgntact Us.html">Contact Us</a></li>
+                            <li><a href="history.html">History</a></li>
+                            <li><a href="curriculum.html">Curriculum</a></li>
+                            <li><a href="tuition and fee.html">Tuition and fees</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#faq">FAQs</a></li>
+                            <li><a href="#">How to apply</a></li>
+                            <li><a href="#">Admissions</a></li>
+                            <li><a href="e-learning.html">E-Learning</a></li>
+                            <li><a href="index.html">Home</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column social">
+                        <h4>Connect With Us</h4>
+                        <p>Stay updated with our latest news and updates.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="LinkedIn">LN</a>
+                        <a href="#" aria-label="www.+2348064536814.Whatsapp.com">WA</a>
+                        <a href="www.Ammega-Model-School.Facebook.com" aria-label="Facebook">FB</a>
+                    </div>
+                </div>
+            </div>
 
-
+<footer class="Ammega Model School">
+  <p>&copy; 2026 Ammega Model School. All Rights Reserved.</p>
+</footer>
 </body>
 </html>
