@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School E-Learning Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>/* --- Design Tokens --- */
+:root {
+    --color-maroon: #800020;       /* Primary Brand Color */
+    --color-maroon-light: #991b35; /* Hover states and accents */
+    --color-maroon-pale: #f5e6e8;  /* Subtle backgrounds */
+    --color-white: #ffffff;        /* Secondary Core Color */
+    --color-bg: #f8f9fa;           /* Page structure background */
+    --color-border: #e9ecef;       /* Soft borders */
+    --text-dark: #212529;         /* High contrast body text */
+    --text-muted: #6c757d;        /* Secondary information text */
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --transition: all 0.2s ease-in-out;
+}
+
+/* --- Base Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    background-image:url(Logo.png);
+}
+
+.portal-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Navigation --- */
+.sidebar {
+    width: 260px;
+    background-color: var(--color-maroon);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    padding: 32px 16px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 10;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 12px;
+    margin-bottom: 40px;
+}
+
+.school-logo {
+    font-size: 2rem;
+}
+
+.sidebar-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+}
+
+.menu-item.active {
+    background-color: var(--color-white);
+    color: var(--color-maroon);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+}
+
+.sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 8px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-white);
+    color: var(--color-maroon);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-info .name {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.user-info .role {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Main Content Layout --- */
+.main-content {
+    margin-left: 260px;
+    flex-grow: 1;
+    padding: 32px 40px;
+    max-width: 1400px;
+}
+
+/* --- Header Component --- */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.search-bar {
+    position: relative;
+    width: 400px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-bar input:focus {
+    border-color: var(--color-maroon);
+    box-shadow: 0 0 0 3px var(--color-maroon-pale);
+}
+
+.notification-btn {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    font-size: 1.1rem;
+}
+
+.notification-btn .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: var(--color-maroon);
+    color: var(--color-white);
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+/* --- Welcome Banner --- */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--color-maroon), var(--color-maroon-light));
+    color: var(--color-white);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+}
+
+.banner-text h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.banner-text p {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 24px;
+    font-size: 1.05rem;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--color-white);
+    color: var(--color-maroon);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-maroon-pale);
+    transform: translateY(-1px);
+}
+
+.banner-illustration {
+    font-size: 4.5rem;
+    user-select: none;
+}
+
+/* --- Dashboard Section Layout --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.view-all {
+    color: var(--color-maroon);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* --- Course Cards --- */
+.courses-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.course-card {
+    background-color: var(--color-white);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: var(--transition);
+}
+
+.course-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-maroon-pale);
+}
+
+.course-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.course-badge.math { background-color: #e3f2fd; color: #0d47a1; }
+.course-badge.lit { background-color: #f3e5f5; color: #4a148c; }
+.course-badge.sci { background-color: #e8f5e9; color: #1b5e20; }
+
+.course-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    max-width: 80%;
+}
+
+.instructor {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.progress-container {
+    margin-bottom: 20px;
+}
+
+.progress-bar-wrapper {
+    height: 8px;
+    background-color: var(--color-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--color-maroon);
+    border-radius: 4px;
+}
+
+.progress-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.btn-course {
+    align-self: flex-start;
+    background-color: var(--color-maroon-pale);
+    color: var(--color-maroon);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-course:hover {
+    background-color: var(--color-maroon);
+    color: var(--color-white);
+}
+
+/* --- Task List Right Panels --- */
+.tasks-section h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.task-item {
+    background-color: var(--color-white);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.task-item.urgent {
+    border-left: 4px solid var(--color-red, #dc3545);
+}
+
+.task-icon {
+    font-size: 1.5rem;
+    background-color: var(--color-bg);
+    padding: 8px;
+    border-radius: var(--radius-sm);
+}
+
+.task-details h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.task-details p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* --- Responsive Adaptation --- */
+@media (max-width: 1080px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+        padding: 24px 8px;
+    }
+    .sidebar-header h2, .user-info {
+        display: none;
+    }
+    .menu-item {
+        justify-content: center;
+        padding: 12px;
+    }
+    .menu-item .icon {
+        font-size: 1.2rem;
+    }
+    .main-content {
+        margin-left: 70px;
+        padding: 24px;
+    }
+    .search-bar {
+        width: 100%;
+    }
+    .welcome-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .banner-illustration {
+        display: none;
+    }
+}
+/* Base Footer Styles */
+.site-footer {
+    background-color:white;
+    color: #9ca3af; /* Light gray text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 60px 0 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+/* Typography & Headings */
+.footer-column h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+.footer-logo {
+  color: #431a1a;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.footer-logo span {
+  color: #3b82f6; /* Vibrant blue accent */
+}
+/* Links formatting */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+.footer-column a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-column a:hover {
+  color: #3b82f6;
+}
+/* Social Icons Placeholder */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #1f2937;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.social-icons a:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 60px auto 0 auto;
+  padding: 20px 20px 0 20px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  font-size: 13px;
+}
+/* Footer Section */
+.history-footer {
+  background-color: var(--light-gray);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 60px;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+    
+    <div class="portal-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="school-logo">🎓
+                </div>
+                <h2>Ammega</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <span class="icon">🏡</span> Home
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">👨🏽‍🎓</div>
+                    <div class="user-info">
+                        <span class="name">User</span>
+                        <span class="role">Student</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search for courses, topics, or tasks...">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">
+                        🔔<span class="badge">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div class="banner-text">
+                    <h1>Welcome back, Student!</h1>
+                    <p>Education is the key to success. Keep up the great momentum.</p>
+                    <p>NOTE: From the beginning of the year 2029. The School will be fully for Sciences and not for Art. </p>
+                </div>
+                <div class="banner-illustration">📚</div>
+            </section>
+
+            <div class="dashboard-grid">
+                
+                <section class="courses-section">
+                    <div class="section-header">
+                        <h2>Your Active Courses</h2>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+
+                    <div class="courses-grid">
+                        <div class="course-card">
+                            <h2>Senior Secondary
+                            </h2>
+                            <div class="course-badge math">Secondary Class</div>
+                            <h3>Meet Our Senior Secondary Instructors</h3>
+                            <h4>The Senior Secondary Science Students are offering 11 subjects while the arts are offering 10 subjects.</h4>
+                            <div class="progress-container">
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge lit">Arts</div>
+                            <h3>Introduction to Literature</h3>
+                            <p class="instructor">Mrs. Folashade </p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science</div>
+                            <h3>Organic Chemistry</h3>
+                            <p class="instructor">Eng. Charles</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Economics</h3>
+                            <p class="instructor">Mr. John</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>English</h3>
+                            <p class="instructor">Mrs.Folashade</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Data Processing</h3>
+                            <p class="instructor">Mr.Big Man</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Geography</h3>
+                            <p class="instructor">Mr.Big Man</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science</div>
+                            <h3>Physics</h3>
+                            <p class="instructor">Mr. Umamma</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Biology</h3>
+                            <p class="instructor">Mr. Victor</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Christian Religious Knowledge </h3>
+                            <p class="instructor">Mr. Victor</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Agriculture</h3>
+                            <p class="instructor">Mrs. Anna</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+                        <div class="course-card">
+                            <div class="course-badge sci">Science & Art</div>
+                            <h3>Nationalism</h3>
+                            <p class="instructor">Mr. George</p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+
+                        <div class="course-card">
+                            <div class="course-badge lit">Commercial</div>
+                            <h3>Commerce</h3>
+                            <p class="instructor">Mr. </p>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                </div>
+                            </div>
+                            <a href="#" class="btn-course">Continue Lesson</a>
+                        </div>
+                    </div>
+                </section>
+                    <footer class="site-footer">
+                        <div class="footer-container">
+                            <div class="footer-column about">
+                                <h3 class="footer-logo">Ammega<span>Model School</span></h3>
+                                <p>Building modern digital experiences with a focus on clean design, elegant code, and exceptional user experience.</p>
+                            </div>
+                    <div class="footer-column links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="About.html">About Us</a></li>
+                            <li><a href="Cojgntact Us.html">Contact Us</a></li>
+                            <li><a href="history.html">History</a></li>
+                            <li><a href="curriculum.html">Curriculum</a></li>
+                            <li><a href="tuition and fee.html">Tuition and fees</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#faq">FAQs</a></li>
+                            <li><a href="#">How to apply</a></li>
+                            <li><a href="#">Admissions</a></li>
+                            <li><a href="e-learning.html">E-Learning</a></li>
+                            <li><a href="index.html">Home</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column social">
+                        <h4>Connect With Us</h4>
+                        <p>Stay updated with our latest news and updates.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="LinkedIn">LN</a>
+                        <a href="#" aria-label="www.+2348064536814.Whatsapp.com">WA</a>
+                        <a href="www.Ammega-Model-School.Facebook.com" aria-label="Facebook">FB</a>
+                    </div>
+                </div>
+            </div>
+
+<footer class="Ammega Model School">
+  <p>&copy; 2026 Ammega Model School. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
